@@ -36,7 +36,7 @@ BlogSphere is a dark-luxury, glassmorphic 19-page full-stack blogging platform b
 
 ## Setup
 1. Copy `.env.example` to `.env` and fill in your `MONGODB_URI`, `JWT_SECRET`, and optional `CLOUDINARY_*` credentials.
-   - If `MONGODB_URI` is left as the placeholder or omitted, the server automatically starts a persistent local `MongoMemoryServer` instance for local testing.
+   - If `MONGODB_URI` is left as the placeholder or omitted, the server defaults to `mongodb://127.0.0.1:27017/blogsphere`.
    - If `CLOUDINARY_*` variables are omitted, uploaded images are saved locally under `server/uploads/`.
 2. Install dependencies:
    ```bash

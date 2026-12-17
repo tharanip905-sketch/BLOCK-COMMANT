@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'blogsphere_jwt';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || null;
@@ -38,7 +39,8 @@ export async function apiRequest(path, options = {}) {
     config.body = JSON.stringify(config.body);
   }
 
-  const res = await fetch(path, config);
+  const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, config);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || `Request failed (${res.status})`);
